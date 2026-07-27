@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Registration Form</title>
+<style>
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background-color: #fbdcdc;
+    font-family: 'Times New Roman', Times, serif;
+    color: #000;
+    padding: 40px 16px;
+  }
+
+  .form-wrap {
+    max-width: 620px;
+    margin: 0 auto;
+  }
+
+  h1 {
+    text-align: center;
+    font-size: 2.2rem;
+    font-weight: bold;
+    margin-bottom: 40px;
+  }
+
+  .field {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    align-items: start;
+    margin-bottom: 20px;
+    gap: 10px;
+  }
+
+  .field label {
+    padding-top: 6px;
+    white-space: nowrap;
+  }
+
+  .field input[type="text"],
+  .field input[type="email"],
+  .field input[type="password"],
+  .field input[type="tel"],
+  .field select,
+  .field textarea {
+    font-family: Arial, sans-serif;
+    font-size: 0.9rem;
+    padding: 5px 8px;
+    border: 1px solid #888;
+    border-radius: 2px;
+    background-color: #fff;
+  }
+
+  .full-width input,
+  .full-width select {
+    width: 100%;
+  }
+
+  .name-row,
+  .dob-row,
+  .mobile-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .name-row input {
+    flex: 1;
+    min-width: 100px;
+  }
+
+  .dob-row input {
+    width: 70px;
+  }
+
+  .dob-row .hint {
+    font-style: italic;
+    margin-left: 8px;
+    white-space: nowrap;
+  }
+
+  .mobile-row .code {
+    width: 60px;
+    text-align: center;
+  }
+
+  .mobile-row input[type="tel"] {
+    flex: 1;
+    min-width: 120px;
+  }
+
+  .radio-group,
+  .checkbox-group {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+    font-family: Arial, sans-serif;
+    font-size: 0.95rem;
+    padding-top: 4px;
+  }
+
+  .radio-group label,
+  .checkbox-group label {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+  }
+
+  select {
+    font-family: Arial, sans-serif;
+    font-size: 0.85rem;
+    padding: 6px;
+  }
+
+  textarea {
+    width: 100%;
+    min-height: 90px;
+    resize: vertical;
+    font-family: Arial, sans-serif;
+    font-size: 0.9rem;
+  }
+
+  .submit-row {
+    text-align: center;
+    margin-top: 30px;
+  }
+
+  .submit-row button {
+    font-family: Arial, sans-serif;
+    font-size: 0.9rem;
+    padding: 6px 22px;
+    border: 1px solid #888;
+    border-radius: 3px;
+    background-color: #f0f0f0;
+    cursor: pointer;
+  }
+
+  .submit-row button:hover {
+    background-color: #e0e0e0;
+  }
+</style>
+</head>
+<body>
+
+  <div class="form-wrap">
+    <h1>Student Registration Form</h1>
+
+    <form>
+      <div class="field">
+        <label for="roll">Roll no. :</label>
+        <div class="full-width">
+          <input type="text" id="roll" name="roll">
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Student name :</label>
+        <div class="name-row">
+          <input type="text" placeholder="First Name" name="first_name">
+          <span>-</span>
+          <input type="text" placeholder="Last Name" name="last_name">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="father">Father's name :</label>
+        <div class="full-width">
+          <input type="text" id="father" name="father" placeholder="Father's Name">
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Date of birth :</label>
+        <div class="dob-row">
+          <input type="text" placeholder="Day" name="dob_day">
+          <span>-</span>
+          <input type="text" placeholder="Month" name="dob_month">
+          <span>-</span>
+          <input type="text" placeholder="Year" name="dob_year">
+          <span class="hint">(DD-MM-YYYY)</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Mobile no. :</label>
+        <div class="mobile-row">
+          <input type="text" class="code" value="+234" name="country_code">
+          <span>-</span>
+          <input type="tel" name="mobile">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="email">Email id :</label>
+        <div class="full-width">
+          <input type="email" id="email" name="email" placeholder="you@example.com">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="password">Password :</label>
+        <div class="full-width">
+          <input type="password" id="password" name="password">
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Gender :</label>
+        <div class="radio-group">
+          <label><input type="radio" name="gender" value="male"> Male</label>
+          <label><input type="radio" name="gender" value="female"> Female</label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Department :</label>
+        <div class="checkbox-group">
+          <label><input type="radio" name="dept" value="cse"> CSE</label>
+          <label><input type="radio" name="dept" value="it"> IT</label>
+          <label><input type="radio" name="dept" value="ece"> ECE</label>
+          <label><input type="radio" name="dept" value="civil"> Civil</label>
+          <label><input type="radio" name="dept" value="mech"> Mech</label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="course">Course :</label>
+        <div class="full-width">
+          <select id="course" name="course">
+            <option>-------------------- Select Current Course's --------------------</option>
+            <option>B.Tech</option>
+            <option>M.Tech</option>
+            <option>Diploma</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="photo">Student photo :</label>
+        <div class="full-width">
+          <input type="file" id="photo" name="photo">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="city">City :</label>
+        <div class="full-width">
+          <input type="text" id="city" name="city" placeholder="City">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="address">Address :</label>
+        <div class="full-width">
+          <textarea id="address" name="address" placeholder="Address"></textarea>
+        </div>
+      </div>
+
+      <div class="submit-row">
+        <button type="submit">Register</button>
+      </div>
+    </form>
+  </div>
+
+</body>
+</html>
